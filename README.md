@@ -19,14 +19,9 @@
   <img alt="The band open, sitting right above the prompt box: Session (5h), Week and Context with progress bars, plus session cost and prompt cache" src="assets/faixa-aberta.png" width="560" />
 </p>
 
-<details>
-<summary>See the band closed</summary>
-
 <p align="center">
   <img alt="The band closed, one line right above the prompt box: Session (5h) and Week with percentage and time to reset" src="assets/faixa-fechada.png" width="560" />
 </p>
-
-</details>
 
 ## 🤔 The problem
 
