@@ -6,7 +6,7 @@
 
 Leia este arquivo no início de qualquer prompt. Detalhe técnico vive no documento dono, não aqui.
 
-**Pacote:** mod `plan-usage` (manifesto em `.claude-plugin/plugin.json`) | **Versão:** 0.1.0 | **Ano:** 2026
+**Pacote:** mod `plan-usage` (manifesto em `.claude-plugin/plugin.json`) | **Versão:** 0.1.1 | **Ano:** 2026
 
 ## Objetivo
 

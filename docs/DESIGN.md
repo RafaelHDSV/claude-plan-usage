@@ -1,7 +1,7 @@
 # DESIGN
 
 > **Para que serve:** cores, grade e padrões da faixa de uso.
-> **Fonte da verdade:** `hooks/register.tsx` (constantes `tone`, `BAR`, `SEPARADOR` e as árvores `header` e `row`); este arquivo descreve a intenção.
+> **Fonte da verdade:** `hooks/register.tsx` (`tone`, `SEPARADOR`, o cálculo de `gap`/`nameWidth`/`barWidth` e as árvores `header` e `rows`); este arquivo descreve a intenção.
 > **Relacionados:** [especificacao](especificacao.md) · [arquitetura](arquitetura.md)
 
 Última atualização: 2026-12-22.
@@ -40,19 +40,21 @@ Texto de nome e complemento usa `dimColor`; valores usam a cor do nível, em neg
 
 Todas as linhas usam as mesmas colunas, na ordem **nome · valor · barra · complemento**:
 
-| Coluna | Largura mínima | Conteúdo |
+| Coluna | Largura mínima (chat largo) | Conteúdo |
 |---|---|---|
 | Nome | 20 | `Session (5h)`, `Week`, `Context`, `Session cost`, `Prompt cache` |
 | Valor | 8 | porcentagem, custo ou estado do cache |
 | Barra | 22 | só em sessão, semana e contexto; vazia nas demais |
 | Complemento | livre | reset, tokens, estimativa, expiração |
 
+**Chat estreito:** a linha nunca quebra. Quando o maior complemento não cabe em `bodyColumns`, encolhem nesta ordem: espaço entre colunas (`md` → 1), coluna do nome (20 → 13), barra (22 → 8). Se ainda faltar espaço, o complemento é cortado com reticências. A coluna do valor cresce com o maior valor (um custo de 9 caracteres não desalinha a grade).
+
 Linhas separadas por `marginTop` de 0,3. Alinhamento vertical ao centro (`alignItems="center"`) para a barra ficar na altura do texto.
 
 ## Padrões de UI
 
 - **Cabeçalho:** `Button` plain só com `Text`: `Rótulo NN% · tempo`, separados por `│`, e `▸`/`▾` no fim. Espaços sem quebra (U+00A0) mantêm o espaçamento, que o botão colapsa.
-- **Barra:** `Box` de largura fixa sobre trilho, com um `Box` filho de largura em porcentagem (mínimo 2%) na cor do nível. No terminal a altura é 1; nos demais, 0,3.
+- **Barra:** `Box` de largura definida pela grade (8 a 22) sobre trilho, com um `Box` filho de largura em porcentagem (mínimo 2%) na cor do nível. No terminal a altura é 1; nos demais, 0,3.
 - **Datas:** `today at`, `tomorrow at`, ou `Thu, Dec 25 at 12:00 AM`, no horário local, em inglês.
 
 ## Interação, loading e erro

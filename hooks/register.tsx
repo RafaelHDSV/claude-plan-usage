@@ -99,44 +99,61 @@ export const register: Register = on => {
     )
     if (!open) return header
 
-    // Barra fina inline: preenchimento colorido sobre trilho neutro, numa coluna própria.
-    const BAR = 22
     const track = isTerminal ? 'userMessageBackground' : 'promptBorder'
     const thin = isTerminal ? 1 : 0.3
+
+    // Primeiro os dados de cada linha, depois o desenho: a grade depende do maior texto.
+    type Row = { key: string; name: string; value: string; extra?: string; color?: string; w?: Win }
+    const data: Row[] = list.map(w => ({
+      key: w.kind,
+      name: label(w.kind),
+      value: `${Math.round(w.percentUsed)}%`,
+      extra: w.resetsAt ? `resets ${at(w.resetsAt)} · in ${left(w.resetsAt)}` : undefined,
+      color: tone(w.percentUsed),
+      w,
+    }))
+    const c = usage?.context
+    if (c) {
+      const cw: Win | undefined = c.percent !== undefined ? { kind: 'ctx', percentUsed: c.percent } : undefined
+      data.push({ key: 'ctx', name: 'Context', value: cw ? `${Math.round(cw.percentUsed)}%` : '', extra: c.tokens !== undefined ? `${tokens(c.tokens)} of ${tokens(c.window)}` : `${tokens(c.window)} window`, color: cw ? tone(cw.percentUsed) : undefined, w: cw })
+    }
+    if (usage?.cost) data.push({ key: 'cost', name: 'Session cost', value: `US$ ${usage.cost.usd.toFixed(2)}`, extra: usage.cost.hasUnknownPrice ? 'estimate, unknown price' : 'estimate' })
+    const pc = usage?.promptCache
+    if (pc) data.push({ key: 'cache', name: 'Prompt cache', value: pc.isWarm ? 'warm' : 'cold', extra: pc.isWarm && pc.expiresAt ? `expires in ${left(new Date(pc.expiresAt).toISOString())} · ${pc.ttl}` : pc.ttl })
+
+    // Em chat estreito a linha encolhe em vez de quebrar, nesta ordem: espaço entre colunas,
+    // coluna do nome, barra. Só se ainda não couber o complemento é cortado com reticências.
+    const valueWidth = Math.max(8, ...data.map(r => r.value.length + 1))
+    const extraWidth = Math.max(0, ...data.map(r => r.extra?.length ?? 0))
+    let over = Math.max(0, 20 + valueWidth + 22 + extraWidth + 3 * 2 - e.props.bodyColumns)
+    const gap = over > 0 ? 1 : 'md'
+    over = Math.max(0, over - 3)
+    const nameWidth = 20 - Math.min(over, 7)
+    over = Math.max(0, over - 7)
+    const barWidth = 22 - Math.min(over, 14)
+
+    // Barra fina inline: preenchimento colorido sobre trilho neutro, numa coluna própria.
     const meter = (w: Win) => (
-      <Box width={BAR} height={thin} backgroundColor={track}>
+      <Box width={barWidth} height={thin} backgroundColor={track}>
         <Box width={`${Math.max(2, Math.round(Math.min(100, w.percentUsed)))}%`} height={thin} backgroundColor={tone(w.percentUsed)} />
       </Box>
     )
 
     // Todas as linhas na mesma grade: nome | valor | barra | complemento.
-    const row = (key: string, name: string, value: string, extra?: string, color?: string, w?: Win) => (
-      <Box key={key} gap="md" marginTop={0.3} alignItems="center">
-        <Box minWidth={20}>
-          <Text dimColor>{name}</Text>
+    const rows = data.map(r => (
+      <Box key={r.key} gap={gap} flexWrap="nowrap" marginTop={0.3} alignItems="center">
+        <Box minWidth={nameWidth} flexShrink={0}>
+          <Text dimColor>{r.name}</Text>
         </Box>
-        <Box minWidth={8}>
-          <Text color={color} bold={color !== undefined} tabular>
-            {value}
+        <Box minWidth={valueWidth} flexShrink={0}>
+          <Text color={r.color} bold={r.color !== undefined} tabular>
+            {r.value}
           </Text>
         </Box>
-        <Box minWidth={BAR}>{w ? meter(w) : null}</Box>
-        {extra ? <Text dimColor>{extra}</Text> : null}
+        <Box minWidth={barWidth} flexShrink={0}>{r.w ? meter(r.w) : null}</Box>
+        {r.extra ? <Text dimColor wrap="truncate-end">{r.extra}</Text> : null}
       </Box>
-    )
-
-    const rows: JSX.Element[] = []
-    for (const w of list) {
-      rows.push(row(w.kind, label(w.kind), `${Math.round(w.percentUsed)}%`, w.resetsAt ? `resets ${at(w.resetsAt)} · in ${left(w.resetsAt)}` : undefined, tone(w.percentUsed), w))
-    }
-    const c = usage?.context
-    if (c) {
-      const cw: Win | undefined = c.percent !== undefined ? { kind: 'ctx', percentUsed: c.percent } : undefined
-      rows.push(row('ctx', 'Context', cw ? `${Math.round(cw.percentUsed)}%` : '', c.tokens !== undefined ? `${tokens(c.tokens)} of ${tokens(c.window)}` : `${tokens(c.window)} window`, cw ? tone(cw.percentUsed) : undefined, cw))
-    }
-    if (usage?.cost) rows.push(row('cost', 'Session cost', `US$ ${usage.cost.usd.toFixed(2)}`, usage.cost.hasUnknownPrice ? 'estimate, unknown price' : 'estimate'))
-    const pc = usage?.promptCache
-    if (pc) rows.push(row('cache', 'Prompt cache', pc.isWarm ? 'warm' : 'cold', pc.isWarm && pc.expiresAt ? `expires in ${left(new Date(pc.expiresAt).toISOString())} · ${pc.ttl}` : pc.ttl))
+    ))
 
     return (
       <Box flexDirection="column">
