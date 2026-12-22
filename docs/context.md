@@ -52,6 +52,7 @@ Detalhe de produto: [especificacao](especificacao.md). O que mudou quando: [hist
 | [ambiente-e-operacao.md](ambiente-e-operacao.md) | Instalação, validação, recarga | Antes de instalar, validar ou depurar |
 | [seguranca.md](seguranca.md) | O que o mod lê e o que não lê | Antes de dar ao mod acesso a algo novo |
 | [DESIGN.md](DESIGN.md) | Cores, grade, componentes da faixa | Antes de mudar visual ou layout |
+| [publicacao.md](publicacao.md) | Roteiro para publicar o mod e decisões pendentes | Antes de criar repositório, marketplace ou submeter o mod |
 | [historico-de-mudancas.md](historico-de-mudancas.md) | Mudanças por data | Só para o que mudou quando |
 | [README.md](../README.md) | Pitch do repositório | Onboarding humano |
 

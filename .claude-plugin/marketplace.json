@@ -1,0 +1,5 @@
+{
+  "name": "plan-usage-marketplace",
+  "owner": { "name": "local" },
+  "plugins": [{ "name": "plan-usage", "source": "./" }]
+}
