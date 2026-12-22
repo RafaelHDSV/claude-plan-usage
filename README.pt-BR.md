@@ -16,8 +16,17 @@
 <p align="center">🇧🇷 Português · <a href="README.md">🇺🇸 English</a></p>
 
 <p align="center">
-  <img alt="A faixa aberta, acima do prompt: Session (5h), Week e Context com barras de progresso, mais custo da sessão e cache do prompt" src="assets/faixa-aberta.png" width="560" />
+  <img alt="A faixa aberta, logo acima da caixa de prompt: Session (5h), Week e Context com barras de progresso, mais custo da sessão e cache do prompt" src="assets/faixa-aberta.png" width="560" />
 </p>
+
+<details>
+<summary>Ver a faixa fechada</summary>
+
+<p align="center">
+  <img alt="A faixa fechada, uma linha logo acima da caixa de prompt: Session (5h) e Week com porcentagem e tempo até resetar" src="assets/faixa-fechada.png" width="560" />
+</p>
+
+</details>
 
 ## 🤔 O problema
 
