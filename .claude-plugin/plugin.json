@@ -1,0 +1,1 @@
+{ "name": "plan-usage", "version": "0.1.0", "description": "Faixa com o uso do plano (5h e semanal) e o tempo de reset", "types": "./types/index.d.ts" }
