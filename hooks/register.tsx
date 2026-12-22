@@ -74,7 +74,12 @@ export const register: Register = on => {
         if (list.length > 0) await update($, windows, () => list)
       }
     } catch {}
-    if (list.length === 0 || list.every(w => w.percentUsed < MIN_SHOW)) return next(e)
+    if (list.length === 0) {
+      // Estado vazio visível: mostra que o mod carregou e está esperando o primeiro dado.
+      const { Text } = $.ui.resolve(e)
+      return <Text dimColor>Plan usage: waiting for the first response…</Text>
+    }
+    if (list.every(w => w.percentUsed < MIN_SHOW)) return next(e)
 
     const { Box, Button, Text } = $.ui.resolve(e)
     const isTerminal = e.surface === 'terminal'
