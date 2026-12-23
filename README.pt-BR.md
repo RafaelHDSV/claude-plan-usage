@@ -47,12 +47,16 @@ As cores seguem o tema: verde abaixo de 50%, amarelo de 50% a 80%, vermelho acim
 
 ## 📦 Instalar pelo marketplace
 
+**No editor:** digite `/plugin`, pesquise o marketplace `RafaelHDSV/claude-plan-usage` e adicione, depois vá à lista de plugins, pesquise `plan-usage` e instale. Envie uma mensagem: a faixa aparece depois da primeira resposta.
+
+**Pelo shell:**
+
 ```bash
 claude plugin marketplace add RafaelHDSV/claude-plan-usage
 claude plugin install plan-usage@plan-usage-marketplace
 ```
 
-Testado pelo shell, com o binário da extensão do Claude Code (versão 0.1.1, escopo user). Não testei a instalação pelo comando `/plugins` da extensão.
+Os dois caminhos foram testados (versão 0.1.1, escopo user).
 
 ## 🚀 Instalar localmente
 

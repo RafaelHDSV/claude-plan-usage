@@ -47,12 +47,16 @@ Colors follow the theme: green below 50%, yellow from 50% to 80%, red above that
 
 ## 📦 Install
 
+**In the editor:** type `/plugin`, search the marketplace `RafaelHDSV/claude-plan-usage` and add it, then go to the plugins list, search `plan-usage` and install it. Send a message: the band shows up after the first response.
+
+**From a shell:**
+
 ```bash
 claude plugin marketplace add RafaelHDSV/claude-plan-usage
 claude plugin install plan-usage@plan-usage-marketplace
 ```
 
-Tested from a shell with the Claude Code extension's binary (version 0.1.1, user scope). I have not tested installing through the extension's `/plugins` command.
+Both paths were tested (version 0.1.1, user scope).
 
 ## 🚀 Run it
 

@@ -50,7 +50,7 @@ Serve para quem está fora da sua organização.
    claude plugin install plan-usage@plan-usage-marketplace
    ```
 
-   Os dois comandos foram testados a partir de um shell, com o binário da extensão, em 23/12/2026 (repositório público). A forma `plugin install plan-usage --marketplace <dono>/<repo>` não foi testada e não deve ir para o README. Na extensão há o comando `/plugins`; a instalação por ele não foi testada.
+   Os dois comandos foram testados a partir de um shell, com o binário da extensão, em 23/12/2026 (repositório público). A forma `plugin install plan-usage --marketplace <dono>/<repo>` não foi testada e não deve ir para o README. Na extensão, `/plugin` também funcionou em 23/12/2026: pesquisar o marketplace `<dono>/<repositório>` e adicioná-lo, depois pesquisar `plan-usage` na lista de plugins e instalar.
 
 ## Caminho 2 — biblioteca da organização no claude.ai
 
