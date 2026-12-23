@@ -3,6 +3,7 @@
   "owner": {
     "name": "Rafael Vieira"
   },
+  "description": "Mods do Claude Code de Rafael Vieira: faixa com o uso do plano acima do prompt.",
   "plugins": [
     {
       "name": "plan-usage",

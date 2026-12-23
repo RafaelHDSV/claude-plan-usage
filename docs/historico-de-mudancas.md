@@ -8,7 +8,8 @@
 
 - Licença MIT (`LICENSE`), `author`, `license` e `repository` no `plugin.json`, `owner` no `marketplace.json`.
 - READMEs com seção de instalação pelo marketplace, licença e aviso de que o projeto não é afiliado à Anthropic.
-- `plugin validate` passa; resta só o aviso de ícone ausente. Nada foi publicado: o repositório segue privado.
+- Ícone `.claude-plugin/icon.png` e descrição no `marketplace.json`: `plugin validate` passa sem avisos.
+- Instalação testada pelo marketplace a partir da pasta local, com `CLAUDE_CONFIG_DIR` temporário: `plugin marketplace add` e `plugin install` funcionaram (versão 0.1.1, escopo user). A instalação por GitHub e pelo `/plugins` da extensão segue sem teste. Nada foi publicado: o repositório segue privado.
 
 ### 2026-12-22 — Primeira versão
 

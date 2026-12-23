@@ -14,7 +14,7 @@ O mod **não é uma extensão do VS Code**. Ele não vai para o Marketplace do V
 | **Autor** | Campo `author` do `plugin.json`; aparece na listagem | Rafael Vieira (também `owner` do `marketplace.json`) |
 | **Nome do repositório** | Pode ser `claude-plan-usage`; o prefixo `claude-` só é proibido no nome do plugin. Vale uma linha no README dizendo que o projeto não é afiliado à Anthropic | `RafaelHDSV/claude-plan-usage` (já existe, privado); a linha de não afiliação entrou nos dois READMEs |
 | **Público ou privado** | Público: qualquer um instala. Privado: só quem for convidado no GitHub | Hoje privado; tornar público é decisão e ação sua |
-| **Ícone** (opcional) | O diretório avisa se faltar; PNG quadrado de 512 a 2048 px em `.claude-plugin/icon.png` | Não tem; único aviso que resta no `plugin validate` |
+| **Ícone** (opcional) | O diretório avisa se faltar; PNG quadrado de 512 a 2048 px em `.claude-plugin/icon.png` | `.claude-plugin/icon.png` (1024 px, três barras nos níveis verde, âmbar e vermelho da faixa) |
 
 O nome do plugin segue `plan-usage`. Prefixos reservados (`claude-`, `anthropic-`, `anthropics-`, `cc-plugin-`) e nomes como `claude` ou `claude-code` são recusados pelo validador.
 
