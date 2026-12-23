@@ -9,7 +9,7 @@
 
 <p align="center">
   <img alt="Claude Code mod" src="https://img.shields.io/badge/Claude%20Code-mod-d97757" />
-  <img alt="VS Code and Cursor" src="https://img.shields.io/badge/VS%20Code%20%7C%20Cursor-extension-007acc" />
+  <img alt="VS Code and Cursor, through the Claude Code extension" src="https://img.shields.io/badge/VS%20Code%20%7C%20Cursor-via%20Claude%20Code%20extension-007acc" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-JSX-3178c6" />
 </p>
 
