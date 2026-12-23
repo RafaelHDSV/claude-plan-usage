@@ -47,11 +47,12 @@ Colors follow the theme: green below 50%, yellow from 50% to 80%, red above that
 
 ## 📦 Install
 
-```text
-/plugin install plan-usage --marketplace RafaelHDSV/claude-plan-usage
+```bash
+claude plugin marketplace add RafaelHDSV/claude-plan-usage
+claude plugin install plan-usage@plan-usage-marketplace
 ```
 
-From a shell: `claude plugin install plan-usage --marketplace RafaelHDSV/claude-plan-usage`. The repository must be public (or you must have access to it). I have not tested installing through the extension's `/plugins` command.
+Tested from a shell with the Claude Code extension's binary (version 0.1.1, user scope). I have not tested installing through the extension's `/plugins` command.
 
 ## 🚀 Run it
 

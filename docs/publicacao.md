@@ -46,10 +46,11 @@ Serve para quem está fora da sua organização.
 5. Coloque no README a linha de instalação, em bloco de código:
 
    ```text
-   /plugin install plan-usage --marketplace <dono>/<repositório>
+   claude plugin marketplace add <dono>/<repositório>
+   claude plugin install plan-usage@plan-usage-marketplace
    ```
 
-   Ou, a partir de um shell: `claude plugin install plan-usage --marketplace <dono>/<repositório>`. A documentação descreve essa linha para o prompt de uma sessão de terminal; na extensão há o comando `/plugins`, e eu não testei a instalação por ele.
+   Os dois comandos foram testados a partir de um shell, com o binário da extensão, em 23/12/2026 (repositório público). A forma `plugin install plan-usage --marketplace <dono>/<repo>` não foi testada e não deve ir para o README. Na extensão há o comando `/plugins`; a instalação por ele não foi testada.
 
 ## Caminho 2 — biblioteca da organização no claude.ai
 
