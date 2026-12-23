@@ -4,6 +4,12 @@
 > **Fonte da verdade:** decisões tomadas durante o desenvolvimento do mod.
 > **Relacionados:** [context](context.md)
 
+### 2026-12-23 — Preparação para publicar
+
+- Licença MIT (`LICENSE`), `author`, `license` e `repository` no `plugin.json`, `owner` no `marketplace.json`.
+- READMEs com seção de instalação pelo marketplace, licença e aviso de que o projeto não é afiliado à Anthropic.
+- `plugin validate` passa; resta só o aviso de ícone ausente. Nada foi publicado: o repositório segue privado.
+
 ### 2026-12-22 — Primeira versão
 
 - Faixa acima do prompt com janela de 5 horas e limite semanal.

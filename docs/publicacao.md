@@ -10,11 +10,11 @@ O mod **não é uma extensão do VS Code**. Ele não vai para o Marketplace do V
 
 | Decisão | Por quê | Estado |
 |---|---|---|
-| **Licença** | Sem licença, ninguém pode legalmente usar ou copiar o código. O validador do diretório de plugins recusa sem ela | Não definida |
-| **Autor** | Campo `author` do `plugin.json`; aparece na listagem | Não definido |
-| **Nome do repositório** | Pode ser `claude-plan-usage`; o prefixo `claude-` só é proibido no nome do plugin. Vale uma linha no README dizendo que o projeto não é afiliado à Anthropic | A escolher |
-| **Público ou privado** | Público: qualquer um instala. Privado: só quem for convidado no GitHub | A escolher |
-| **Ícone** (opcional) | O diretório avisa se faltar; PNG quadrado de 512 a 2048 px em `.claude-plugin/icon.png` | Não tem |
+| **Licença** | Sem licença, ninguém pode legalmente usar ou copiar o código. O validador do diretório de plugins recusa sem ela | MIT (`LICENSE` e `license` no `plugin.json`), 23/12/2026 |
+| **Autor** | Campo `author` do `plugin.json`; aparece na listagem | Rafael Vieira (também `owner` do `marketplace.json`) |
+| **Nome do repositório** | Pode ser `claude-plan-usage`; o prefixo `claude-` só é proibido no nome do plugin. Vale uma linha no README dizendo que o projeto não é afiliado à Anthropic | `RafaelHDSV/claude-plan-usage` (já existe, privado); a linha de não afiliação entrou nos dois READMEs |
+| **Público ou privado** | Público: qualquer um instala. Privado: só quem for convidado no GitHub | Hoje privado; tornar público é decisão e ação sua |
+| **Ícone** (opcional) | O diretório avisa se faltar; PNG quadrado de 512 a 2048 px em `.claude-plugin/icon.png` | Não tem; único aviso que resta no `plugin validate` |
 
 O nome do plugin segue `plan-usage`. Prefixos reservados (`claude-`, `anthropic-`, `anthropics-`, `cc-plugin-`) e nomes como `claude` ou `claude-code` são recusados pelo validador.
 

@@ -45,7 +45,15 @@ As cores seguem o tema: verde abaixo de 50%, amarelo de 50% a 80%, vermelho acim
 2. Mande uma mensagem: os limites só chegam depois da primeira resposta da API.
 3. A faixa aparece acima do prompt. Clique nela para abrir os detalhes, e clique de novo para fechar.
 
-## 🚀 Instalar
+## 📦 Instalar pelo marketplace
+
+```text
+/plugin install plan-usage --marketplace RafaelHDSV/claude-plan-usage
+```
+
+Pelo shell: `claude plugin install plan-usage --marketplace RafaelHDSV/claude-plan-usage`. O repositório precisa ser público (ou você precisa ter acesso). Não testei a instalação pelo comando `/plugins` da extensão.
+
+## 🚀 Instalar localmente
 
 Precisa de: extensão do Claude Code com suporte a mods (testado na 2.1.355, no Cursor) e uma assinatura claude.ai. Sem assinatura o Claude Code não informa os limites do plano.
 
@@ -96,4 +104,4 @@ Use o binário do Claude Code que vem com a extensão. O `claude` do `PATH` pode
 
 ## 📄 Licença
 
-Ainda não definida.
+[MIT](LICENSE). Projeto independente, sem afiliação nem endosso da Anthropic.

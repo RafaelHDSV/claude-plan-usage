@@ -45,6 +45,14 @@ Colors follow the theme: green below 50%, yellow from 50% to 80%, red above that
 2. Send a message: the limits only arrive after the first API response.
 3. The band appears above the prompt. Click it to open the details, and click again to close.
 
+## 📦 Install
+
+```text
+/plugin install plan-usage --marketplace RafaelHDSV/claude-plan-usage
+```
+
+From a shell: `claude plugin install plan-usage --marketplace RafaelHDSV/claude-plan-usage`. The repository must be public (or you must have access to it). I have not tested installing through the extension's `/plugins` command.
+
 ## 🚀 Run it
 
 You need: a Claude Code extension that supports mods (tested on 2.1.355, in Cursor) and a claude.ai subscription. Without a subscription, Claude Code does not report plan limits.
@@ -97,4 +105,4 @@ The docs in [`docs/`](docs/context.md) are written in Portuguese.
 
 ## 📄 License
 
-Not defined yet.
+[MIT](LICENSE). This project is independent and is not affiliated with or endorsed by Anthropic.

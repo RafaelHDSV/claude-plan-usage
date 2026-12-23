@@ -1,5 +1,12 @@
 {
   "name": "plan-usage-marketplace",
-  "owner": { "name": "local" },
-  "plugins": [{ "name": "plan-usage", "source": "./" }]
+  "owner": {
+    "name": "Rafael Vieira"
+  },
+  "plugins": [
+    {
+      "name": "plan-usage",
+      "source": "./"
+    }
+  ]
 }
